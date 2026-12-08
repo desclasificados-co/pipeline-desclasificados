@@ -2,6 +2,8 @@
 
 Proyecto abierto y colaborativo para recopilar, digitalizar (OCR), estructurar e indexar los archivos desclasificados de EE. UU. sobre Colombia para consulta pública.
 
+**Enlaces rápidos:** [Discord](https://discord.gg/Y8bZadYw) · [Hoja de seguimiento del Piloto](https://docs.google.com/spreadsheets/d/1WCTbu74roWbzb5MnUeNupIgYp5eonQi0wQknkWuC2Xg/edit?usp=sharing)
+
 ## Objetivo del Piloto (Sprint 0)
 
 Procesar un lote cerrado de ~100 documentos (ej. carpeta de cables de la Embajada/DIA sobre falsos positivos 1986–2013 o dosier de glifosato 1982–1984) hasta lograr:
@@ -34,3 +36,32 @@ pipeline-desclasificados/
 │   ├── inventory/   # CSVs con URLs oficiales y metadatos base
 │   └── processed/   # JSONs livianos generados (sin PDFs)
 └── docs/            # Guías de contribución y verificación humana
+
+## Esquema JSON base por documento
+
+```json
+{
+  "doc_id": "nsarchive-2009-001",
+  "source_collection": "National Security Archive",
+  "source_url": "https://...",
+  "date": "2009-03-15",
+  "agency": "U.S. Embassy Bogota",
+  "classification_original": "CONFIDENTIAL",
+  "title_original": "...",
+  "title_es": "...",
+  "summary_es": "...",
+  "entities": {
+    "people": [],
+    "organizations": [],
+    "locations": []
+  },
+  "topics": [],
+  "key_quotes": [
+    {
+      "page": 2,
+      "quote_en": "...",
+      "quote_es": "..."
+    }
+  ],
+  "verification_status": "ai_draft"
+}
