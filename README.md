@@ -36,6 +36,7 @@ pipeline-desclasificados/
 │   ├── inventory/   # CSVs con URLs oficiales y metadatos base
 │   └── processed/   # JSONs livianos generados (sin PDFs)
 └── docs/            # Guías de contribución y verificación humana
+```
 
 ## Esquema JSON base por documento
 
