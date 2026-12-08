@@ -1,0 +1,57 @@
+{
+  "doc_id": "nsarchive-19630327-177-10001-10305",
+  "source_collection": "National Security Archive — Spy vs. Spy (Colombia 1963–72)",
+  "source_url": "https://nsarchive.gwu.edu/document/33261-document-02-cia-memorandum-cuban-training-latin-american-subversives-secret-45-pp",
+  "date": "1963-03-27",
+  "agency": "Central Intelligence Agency (CIA)",
+  "classification_original": "SECRET",
+  "title_original": "Cuban Training of Latin American Subversives (OCI No. 0515/63)",
+  "title_es": "Entrenamiento cubano de subversivos latinoamericanos (Sección Colombia)",
+  "summary_es": "Memorando regional de la CIA de 45 páginas sobre entrenamiento guerrillero e indoctrinación cubana en América Latina. En su sección sobre Colombia (págs. 19–20 del PDF), registra ~400 viajeros legales a Cuba en el último año, de los cuales 37 habrían recibido entrenamiento guerrillero, principalmente vinculados al MOEC y al FUAR. Señala intentos fallidos de estos grupos por coordinarse con bandas rurales, recoge cifras del Ejército sobre bandolerismo (con reservas del agregado militar estadounidense sobre su precisión) y detalla incidentes urbanos en Bogotá, Cali y Medellín.",
+  "entities": {
+    "people": [
+      "Eddie Aristizabal",
+      "Tulio Bayer",
+      "Antonio Larotta",
+      "Alvaro Santiago Paz",
+      "Pedro Abella",
+      "Fabio Molino"
+    ],
+    "organizations": [
+      "CIA",
+      "FUAR (United Front for Revolutionary Action)",
+      "MOEC (Worker-Student-Peasant Movement)",
+      "Ejército de Colombia"
+    ],
+    "locations": [
+      "Colombia",
+      "Cuba",
+      "Bogotá",
+      "Cali",
+      "Medellín",
+      "Curazao",
+      "Ciudad de México"
+    ]
+  },
+  "topics": [
+    "Guerra Fría",
+    "Cuba",
+    "MOEC",
+    "FUAR",
+    "Bandolerismo rural",
+    "Inteligencia CIA"
+  ],
+  "key_quotes": [
+    {
+      "page": 19,
+      "quote_en": "Both receive Cuban financial support, and are attempting--without appreciable success to date--to coordinate operations with the bandit gangs terrorizing the violence areas of Colombia.",
+      "quote_es": "Ambos reciben apoyo financiero cubano y están intentando —sin éxito apreciable hasta la fecha— coordinar operaciones con las bandas de bandoleros que aterrorizan las zonas de violencia de Colombia."
+    },
+    {
+      "page": 19,
+      "quote_en": "The bandits are not considered guerrillas in a political sense, although some Cuban propaganda has been found on dead bandits.",
+      "quote_es": "Los bandoleros no son considerados guerrillas en un sentido político, aunque se ha encontrado algo de propaganda cubana en bandoleros muertos."
+    }
+  ],
+  "verification_status": "ai_draft"
+}
