@@ -66,3 +66,7 @@ pipeline-desclasificados/
   ],
   "verification_status": "ai_draft"
 }
+```
+## Cómo colaborar
+
+Únete al servidor de Discord: [https://discord.gg/Y8bZadYw](https://discord.gg/Y8bZadYw) y preséntate en `#general`. No necesitas saber programar ni usar GitHub para ayudar en verificación de lectura o difusión.
