@@ -1,0 +1,77 @@
+{
+  "doc_id": "cia-snie-19830628-rdp86t00302",
+  "source_collection": "National Security Archive — A Bloody, Expensive and Prolonged Coercive Effort",
+  "source_url": "https://nsarchive.gwu.edu/briefing-book/colombia/2022-08-24/bloody-expensive-and-prolonged-coercive-effort",
+  "date": "1983-06-28",
+  "agency": "Director of Central Intelligence (CIA / Comunidad de Inteligencia de EE. UU.)",
+  "classification_original": "SECRET",
+  "title_original": "Implications for the United States of the Colombian Drug Trade (SNIE 8/88-83, Volume II - Annex E)",
+  "title_es": "Implicaciones del narcotráfico colombiano para EE. UU.: nexos con guerrillas y militares (Anexo E)",
+  "summary_es": "Estimado Especial de Inteligencia Nacional de 1983 que analiza la relación entre narcotráfico, grupos guerrilleros y fuerzas militares en Colombia. Estima la fuerza de FARC (1.400), M-19 (1.000), ELN (300) y EPL (300); documenta el giro de las FARC desde 1977 hacia el cobro de protección a marihuana y el control de pasta de coca en Meta, Caquetá y los Llanos (creando el Frente XIV); detalla el caso Guillot Lara/Crump como prueba de tráfico de armas de Cuba al M-19 usando redes narcotraficantes; y examina el surgimiento del MAS (1981) y los contactos operativos de oficiales militares con ese grupo tras la investigación de la Procuraduría a 59 militares en febrero de 1983. Contiene múltiples tachaduras 25X1 y dos páginas completamente denegadas (págs. 2 y 10 del PDF).",
+  "entities": {
+    "people": [
+      "Jaime Bateman Cayon",
+      "Jaime Guillot Lara",
+      "Juan Lazaro 'Johnny' Crump",
+      "Fabio Ochoa Restrepo",
+      "Fernando Landazabal"
+    ],
+    "organizations": [
+      "CIA",
+      "DEA",
+      "FARC",
+      "M-19",
+      "ELN",
+      "EPL",
+      "MAS (Muerte a Secuestradores)",
+      "Ejército de Colombia",
+      "Armada de Colombia",
+      "Procuraduría General de la Nación"
+    ],
+    "locations": [
+      "Colombia",
+      "Llanos Orientales",
+      "Meta",
+      "Caquetá",
+      "Antioquia",
+      "Golfo de Urabá",
+      "Santa Marta",
+      "Dibulla",
+      "Río Orteguaza",
+      "Medellín",
+      "Bogotá",
+      "Panamá",
+      "Cuba",
+      "Ciudad de México",
+      "Miami"
+    ]
+  },
+  "topics": [
+    "Narcotráfico",
+    "Financiación guerrillera",
+    "FARC",
+    "M-19",
+    "Caso Guillot Lara",
+    "MAS y paramilitarismo",
+    "Fuerzas Militares",
+    "Documentos censurados 25X1"
+  ],
+  "key_quotes": [
+    {
+      "page": 5,
+      "quote_en": "After 1977, various FARC \"fronts\" entered the drug business as a way of supplementing their original reliance on extortion, kidnaping, and robbery for funds.",
+      "quote_es": "Después de 1977, varios \"frentes\" de las FARC entraron al negocio de las drogas como forma de complementar su dependencia original de la extorsión, el secuestro y el robo para financiarse."
+    },
+    {
+      "page": 6,
+      "quote_en": "The Guillot Lara case (see inset) is proof that Cuba has used Colombian drug smuggling networks to move arms to Colombian insurgents.",
+      "quote_es": "El caso Guillot Lara (ver recuadro) es prueba de que Cuba ha utilizado redes colombianas de narcotráfico para mover armas hacia insurgentes colombianos."
+    },
+    {
+      "page": 9,
+      "quote_en": "Moreover, many of the killings done in the name of MAS may have been done by military officers who use the name as a convenient cover.",
+      "quote_es": "Además, muchos de los asesinatos cometidos en nombre del MAS pueden haber sido ejecutados por oficiales militares que usan ese nombre como una fachada conveniente."
+    }
+  ],
+  "verification_status": "ai_draft"
+}
