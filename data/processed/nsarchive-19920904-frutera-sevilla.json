@@ -1,0 +1,73 @@
+{
+  "doc_id": "nsarchive-19920904-frutera-sevilla",
+  "source_collection": "National Security Archive — Chiquita Papers / Urabá (1992)",
+  "source_url": "https://nsarchive.gwu.edu/document/22916-document-01-compania-frutera-de-sevilla",
+  "date": "1992-09-04",
+  "agency": "Compañía Frutera de Sevilla — Departamento de Protección Industrial (Chiquita / Banadex)",
+  "classification_original": "CONFIDENCIAL",
+  "title_original": "Informe General sobre Seguridad en la División Turbo",
+  "title_es": "Informe general sobre seguridad en la División Turbo (pagos y extorsiones en Urabá)",
+  "summary_es": "Informe interno de seguridad de la Compañía Frutera de Sevilla (Medellín, septiembre de 1992) que analiza la presencia de grupos armados en la zona bananera de Urabá (FARC, ELN, CRS, EPL Caraballo y los Comandos Populares de Esperanza, Paz y Libertad) y rinde cuentas detalladas de la 'cuenta de seguridad' entre octubre de 1991 y septiembre de 1992. Documenta un total de $94.862.756 COP entregados: $76.350.000 a grupos armados y políticos ($42,5M al ELN, $20M al EPL Caraballo, $13,2M a Esperanza Paz y Libertad/CP —parte canalizada mediante cuenta corriente vía AUGURA— y $650 mil a la CRS), además de $5.000.000 al Ejército para apoyo permanente en embarcaderos (Nueva Colonia), $7.000.000 en honorarios de negociador y $6.512.000 en viáticos. También reporta secuestros de administradores, división sindical y negociaciones iniciales ante pedidos de las FARC.",
+  "entities": {
+    "people": [
+      "Bernardo Gutiérrez",
+      "Francisco Caraballo",
+      "Cura Pérez",
+      "Alias Enrique",
+      "Alias Milton",
+      "Alias Ricardo",
+      "Alias Gonzalo"
+    ],
+    "organizations": [
+      "Compañía Frutera de Sevilla",
+      "Banadex",
+      "Chiquita Brands",
+      "AUGURA",
+      "SINTRAINAGRO",
+      "Unión Patriótica",
+      "FARC",
+      "ELN",
+      "Corriente de Renovación Socialista (CRS)",
+      "EPL (Caraballistas)",
+      "Esperanza, Paz y Libertad",
+      "Comandos Populares (CP)",
+      "Coordinadora Guerrillera Simón Bolívar (CGSB)",
+      "Ejército de Colombia",
+      "Instituto de Seguros Sociales (ISS)"
+    ],
+    "locations": [
+      "Urabá",
+      "Turbo",
+      "Medellín",
+      "Apartadó",
+      "Carepa",
+      "Chigorodó",
+      "Dabeiba",
+      "Nueva Colonia",
+      "Barrancabermeja",
+      "Magdalena Medio"
+    ]
+  },
+  "topics": [
+    "Urabá",
+    "Extorsión y financiación armada",
+    "Sector bananero",
+    "Chiquita Brands",
+    "Guerrillas en Urabá",
+    "Desmovilización EPL",
+    "Fuerzas Militares"
+  ],
+  "key_quotes": [
+    {
+      "page": 9,
+      "quote_en": null,
+      "quote_es": "Como es modalidad de los grupos insurgentes de solicitar \"colaboraciones\" para que los productores de fruta puedan operar en la Zona, y que C.F.S esta involucrada directamente con las peticiones de cada uno de los grupos, me permito informar el estado de los acuerdos a los que se ha llegado"
+    },
+    {
+      "page": 10,
+      "quote_en": null,
+      "quote_es": "Los dineros entregados al Ejercito, son por concepto de mantener un apoyo permanente en los embaracaderos; especialmente en el de Nueva Colonia."
+    }
+  ],
+  "verification_status": "ai_draft"
+}
