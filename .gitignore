@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Pipeline desclasificados: PDFs crudos y logs (nunca a GitHub)
+raw_pdfs/
+logs/
+*.part
