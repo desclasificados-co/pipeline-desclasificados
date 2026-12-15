@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Desclasificados CO — Consulta Piloto</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #18202c;
+      --muted: #5a6577;
+      --border: #dfe4ec;
+      --accent: #1d4ed8;
+      --accent-soft: #eff4ff;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 28px 20px;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.6rem; }
+    header p { margin: 0; color: #cbd5e1; font-size: 0.95rem; }
+    main { padding: 20px; }
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr repeat(3, minmax(150px, 190px));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 780px) {
+      .controls { grid-template-columns: 1fr; }
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .cards { display: grid; gap: 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+    }
+    .badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .badge.neutral { background: #eef2f6; color: #334155; }
+    .badge.draft { background: var(--warn-bg); color: var(--warn-text); }
+    .badge.verified { background: var(--ok-bg); color: var(--ok-text); }
+    .card h2 {
+      margin: 0 0 4px;
+      font-size: 1.15rem;
+    }
+    .orig-title {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .summary { margin: 0 0 12px; font-size: 0.95rem; }
+    .topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .topic {
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--muted);
+    }
+    details {
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      font-size: 0.9rem;
+    }
+    summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+    blockquote {
+      margin: 8px 0;
+      padding: 8px 12px;
+      border-left: 3px solid var(--accent);
+      background: #f8fafc;
+    }
+    .quote-en { color: var(--muted); font-size: 0.84rem; margin-top: 4px; }
+    .entities {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 0.85rem;
+    }
+    .card-footer {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .empty {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Desclasificados CO — Archivo Piloto</h1>
+      <p>Consulta pública de fichas estructuradas de documentos desclasificados de EE. UU. sobre Colombia.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls" aria-label="Filtros de búsqueda">
+      <input id="search" type="search" placeholder="Buscar por título, resumen, persona, lugar o tema..." />
+      <select id="agencyFilter"><option value="">Todas las agencias</option></select>
+      <select id="topicFilter"><option value="">Todos los temas</option></select>
+      <select id="statusFilter">
+        <option value="">Todos los estados</option>
+        <option value="human_verified">Verificado (human_verified)</option>
+        <option value="ai_draft">Borrador IA (ai_draft)</option>
+      </select>
+    </section>
+
+    <div class="meta-bar">
+      <span id="countLabel">Cargando documentos...</span>
+      <span id="originLabel"></span>
+    </div>
+
+    <section id="results" class="cards"></section>
+  </main>
+
+  <script>
+    let allDocs = [];
+
+    const esc = (v) => String(v ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+
+    function populateFilters(docs) {
+      const agencies = [...new Set(docs.map((d) => d.agency).filter(Boolean))].sort();
+      const topics = [...new Set(docs.flatMap((d) => d.topics || []))].sort();
+
+      const agencySel = document.getElementById("agencyFilter");
+      for (const a of agencies) {
+        const opt = document.createElement("option");
+        opt.value = a;
+        opt.textContent = a;
+        agencySel.appendChild(opt);
+      }
+
+      const topicSel = document.getElementById("topicFilter");
+      for (const t of topics) {
+        const opt = document.createElement("option");
+        opt.value = t;
+        opt.textContent = t;
+        topicSel.appendChild(opt);
+      }
+    }
+
+    function matchesQuery(doc, q) {
+      if (!q) return true;
+      const ent = doc.entities || {};
+      const haystack = [
+        doc.doc_id,
+        doc.title_es,
+        doc.title_original,
+        doc.summary_es,
+        doc.agency,
+        doc.source_collection,
+        ...(doc.topics || []),
+        ...(ent.people || []),
+        ...(ent.organizations || []),
+        ...(ent.locations || []),
+      ].join(" ").toLowerCase();
+      return haystack.includes(q);
+    }
+
+    function render() {
+      const q = document.getElementById("search").value.trim().toLowerCase();
+      const agency = document.getElementById("agencyFilter").value;
+      const topic = document.getElementById("topicFilter").value;
+      const status = document.getElementById("statusFilter").value;
+
+      const filtered = allDocs.filter((d) =>
+        matchesQuery(d, q) &&
+        (!agency || d.agency === agency) &&
+        (!topic || (d.topics || []).includes(topic)) &&
+        (!status || d.verification_status === status)
+      );
+
+      document.getElementById("countLabel").textContent =
+        `Mostrando ${filtered.length} de ${allDocs.length} documento(s)`;
+
+      const container = document.getElementById("results");
+      if (!filtered.length) {
+        container.innerHTML = '<div class="empty">No hay documentos que coincidan con tu búsqueda.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map((d) => {
+        const isVerified = d.verification_status === "human_verified";
+        const statusClass = isVerified ? "verified" : "draft";
+        const statusText = isVerified ? "Verificado" : "Borrador IA (ai_draft)";
+        const ent = d.entities || {};
+        const quotes = d.key_quotes || [];
+
+        return `
+          <article class="card">
+            <div class="badges">
+              <span class="badge neutral">${esc(d.date || "Sin fecha")}</span>
+              ${d.agency ? `<span class="badge">${esc(d.agency)}</span>` : ""}
+              ${d.classification_original ? `<span class="badge neutral">${esc(d.classification_original)}</span>` : ""}
+              <span class="badge ${statusClass}">${statusText}</span>
+            </div>
+            <h2>${esc(d.title_es || d.title_original || d.doc_id)}</h2>
+            ${d.title_original ? `<div class="orig-title">Original: ${esc(d.title_original)}</div>` : ""}
+            <p class="summary">${esc(d.summary_es || "")}</p>
+            ${(d.topics || []).length ? `<div class="topics">${d.topics.map((t) => `<span class="topic">${esc(t)}</span>`).join("")}</div>` : ""}
+
+            <details>
+              <summary>Ver citas clave (${quotes.length}) y entidades</summary>
+              ${quotes.map((qt) => `
+                <blockquote>
+                  <div><strong>Pág. ${esc(qt.page)}:</strong> “${esc(qt.quote_es)}”</div>
+                  <div class="quote-en">EN: “${esc(qt.quote_en)}”</div>
+                </blockquote>
+              `).join("")}
+              <div class="entities">
+                <div><strong>Personas:</strong> ${esc((ent.people || []).join(", ") || "—")}</div>
+                <div><strong>Organizaciones:</strong> ${esc((ent.organizations || []).join(", ") || "—")}</div>
+                <div><strong>Lugares:</strong> ${esc((ent.locations || []).join(", ") || "—")}</div>
+              </div>
+            </details>
+
+            <div class="card-footer">
+              <span>ID: <code>${esc(d.doc_id)}</code> · ${esc(d.source_collection || "")}</span>
+              ${d.source_url ? `<a href="${esc(d.source_url)}" target="_blank" rel="noopener noreferrer">Ver fuente oficial ↗</a>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function init() {
+      const res = await fetch("./data.json");
+      const payload = await res.json();
+      allDocs = payload.documents || [];
+      document.getElementById("originLabel").textContent = payload.origin ? `Origen: ${payload.origin}` : "";
+      populateFilters(allDocs);
+      render();
+    }
+
+    for (const id of ["search", "agencyFilter", "topicFilter", "statusFilter"]) {
+      document.getElementById(id).addEventListener("input", render);
+      document.getElementById(id).addEventListener("change", render);
+    }
+
+    init().catch((err) => {
+      document.getElementById("countLabel").textContent = "Error cargando data.json";
+      console.error(err);
+    });
+  </script>
+</body>
+</html>

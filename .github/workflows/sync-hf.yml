@@ -1,0 +1,38 @@
+name: Sync JSONs to Hugging Face
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "data/processed/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  HF_DATASET_REPO: desclasificados-col/prueba-piloto
+
+jobs:
+  upload-processed-json:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install huggingface_hub CLI
+        run: pip install --no-cache-dir -U huggingface_hub
+
+      - name: Upload data/processed to Hugging Face Dataset
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          hf upload "$HF_DATASET_REPO" data/processed processed \
+            --repo-type dataset \
+            --commit-message "Sync data/processed (${GITHUB_SHA::7})"
