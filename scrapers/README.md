@@ -95,3 +95,50 @@ POSTINGS = {
 - **Difíciles (5):** fotocopia de 1963, cable CIA con manuscritos y sellos, memo CIA de 25 págs. con tachaduras, escaneo desvaído a 100 dpi y carta con anotaciones manuscritas.
 
 Del lote completo: 19 PDFs no tienen capa de texto (escaneo puro), ~20 son texto digital nativo (cables de NARA AAD) y el resto son escaneos con un OCR previo de calidad variable.
+
+## Fuentes grandes con Playwright (`scrapers/pw/`)
+
+Para las fuentes que no se dejan recorrer con peticiones simples (aplicaciones de una sola página, sitios con protección antibots) hay un segundo juego de scripts en Node con Playwright. Siguen el mismo flujo de arriba: primero se inventaría, después se descarga.
+
+| Script | Qué hace | Produce |
+|---|---|---|
+| `comun.js` | Utilidades compartidas: leer y escribir CSV, abrir el navegador, reparto por partes. `node scrapers/pw/comun.js` corre su autochequeo. | — |
+| `nsarchive.js` | Inventario del National Security Archive: proyecto Colombia, Chiquita Papers y publicaciones de la región que mencionan Colombia. | `nsarchive_raw.csv`, `nsarchive_extra.csv` |
+| `cev.js` | Inventario del fondo de desclasificados del Archivo de la Comisión de la Verdad. | `cev_raw.csv` |
+| `cia_readingroom.js` | Inventario de la sala de lectura de la CIA por términos de búsqueda sobre Colombia. Marca `relevancia` alta si el título nombra a Colombia y media si solo aparece en el texto. | `cia_raw.csv` |
+| `descargar.js` | Descarga los PDF de cualquier inventario. Reanudable, con recibo (sha256). | `../pdfs/…` y `<inventario>_manifest.csv` |
+| `descargar_cia.js` | Igual, pero pide cada PDF desde dentro de una página del sitio, que es lo único que la sala de lectura de la CIA acepta. | lo mismo |
+
+Todos los inventarios quedan en `data/inventory/` con las mismas columnas:
+
+```text
+doc_id, fuente, coleccion, fecha_doc, agencia, titulo_original, url_pdf_oficial, url_ficha, clasificacion_original, paginas, tipo_doc
+```
+
+### Agregar una fuente nueva
+
+1. Escribir `scrapers/pw/<fuente>.js` que produzca `data/inventory/<fuente>_raw.csv` con esas columnas. Solo anota: no descarga. `doc_id` debe ser estable y empezar por el nombre de la fuente (`<fuente>-<identificador del sitio>`); `url_pdf_oficial` y `url_ficha` son la trazabilidad y no pueden faltar.
+2. Usar `leerCsv`, `escribirCsv` y `abrir` de `comun.js`, guardar el progreso para que sea reanudable y pedir una página a la vez, con pausa.
+3. Descargar con `descargar.js`. Solo si el sitio rechaza la descarga directa hace falta un descargador propio, como el de la CIA.
+
+## Descargar entre varias personas (`scrapers/pw/`)
+
+Los inventarios grandes se reparten con `--parte i/n`: cada documento cae siempre en la misma parte según su `doc_id`, así que nadie baja lo mismo y no hay que repartir listas a mano. Es reanudable: si se corta, se vuelve a correr el mismo comando.
+
+Requisitos: Node 18 o más nuevo y, una sola vez:
+
+```bash
+cd scrapers/pw && npm install && npx playwright-core install chromium && cd ../..
+```
+
+Descargar (ejemplo: soy la persona 2 de 5 y bajo el fondo de la Comisión de la Verdad):
+
+```bash
+node scrapers/pw/descargar.js --inventario data/inventory/cev_raw.csv --salida ../pdfs --parte 2/5 --minutos 600
+```
+
+- Los PDF quedan en `../pdfs/<año|sin-fecha>/<fuente>/<doc_id>.pdf`, fuera del repo. **No se suben a GitHub.**
+- El recibo con el sha256 de cada archivo queda en `data/inventory/cev_manifest_p2de5.csv`.
+- Va una petición a la vez con un segundo de pausa. No bajen `--pausa` ni corran dos partes desde la misma máquina: el límite es la cortesía con el sitio, no el computador.
+- Si el sitio empieza a responder 403, 429 o captcha, se detienen y avisan. No se evade.
+- La sala de lectura de la CIA no se reparte (está detrás de un sistema antibots): la baja una sola persona con `descargar_cia.js`.

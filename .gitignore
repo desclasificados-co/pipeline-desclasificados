@@ -226,3 +226,6 @@ __marimo__/
 raw_pdfs/
 logs/
 *.part
+
+# Playwright: dependencias enlazadas localmente
+scrapers/pw/node_modules
