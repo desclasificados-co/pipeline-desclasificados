@@ -105,7 +105,7 @@ Para las fuentes que no se dejan recorrer con peticiones simples (aplicaciones d
 | `comun.js` | Utilidades compartidas: leer y escribir CSV, abrir el navegador, reparto por partes. `node scrapers/pw/comun.js` corre su autochequeo. | — |
 | `nsarchive.js` | Inventario del National Security Archive: proyecto Colombia, Chiquita Papers y publicaciones de la región que mencionan Colombia. | `nsarchive_raw.csv`, `nsarchive_extra.csv` |
 | `cev.js` | Inventario del fondo de desclasificados del Archivo de la Comisión de la Verdad. | `cev_raw.csv` |
-| `cia_readingroom.js` | Inventario de la sala de lectura de la CIA por términos de búsqueda sobre Colombia. Marca `relevancia` alta si el título nombra a Colombia y media si solo aparece en el texto. | `cia_raw.csv` |
+| `cia_readingroom.js` | Inventario de la sala de lectura de la CIA por términos de búsqueda sobre Colombia. Marca `relevancia` alta si el título nombra a Colombia y media si solo aparece en el texto (esas filas aún no tienen título ni fecha: falta leer su ficha). | `cia_raw.csv` |
 | `descargar.js` | Descarga los PDF de cualquier inventario. Reanudable, con recibo (sha256). | `../pdfs/…` y `<inventario>_manifest.csv` |
 | `descargar_cia.js` | Igual, pero pide cada PDF desde dentro de una página del sitio, que es lo único que la sala de lectura de la CIA acepta. | lo mismo |
 
@@ -114,6 +114,22 @@ Todos los inventarios quedan en `data/inventory/` con las mismas columnas:
 ```text
 doc_id, fuente, coleccion, fecha_doc, agencia, titulo_original, url_pdf_oficial, url_ficha, clasificacion_original, paginas, tipo_doc
 ```
+
+### Fuentes que salen de Internet Archive (sin navegador)
+
+Dos fuentes tienen copia masiva en Internet Archive, y bajarlas de ahí es más rápido y le carga menos al sitio oficial. La URL oficial que queda registrada sigue siendo la del sitio de origen; Internet Archive es solo el transporte.
+
+| Script | Qué hace | Produce |
+|---|---|---|
+| `descargar_cia_ia.py` | Baja los PDF del inventario de la CIA desde la colección `ciareadingroom`, que guarda el archivo original de cia.gov (comprobado en una muestra: 40 de 40 con sha256 idéntico). Cubre cerca del 91 % del inventario; el resto se baja con `pw/descargar_cia.js`. | `../pdfs/…` y `cia_manifest.csv` |
+| `cables_cfpf.py` | Cables del Departamento de Estado de 1973 a 1979 (NARA, RG 59). Baja cada año completo, se queda con los de, hacia o sobre Colombia y borra el resto. Vienen con texto: no necesitan OCR. | `../cables/<año>/colombia/*.txt`, `cfpf_raw.csv`, `cfpf_extra.csv` |
+
+```bash
+python3 scrapers/descargar_cia_ia.py --inventario data/inventory/cia_raw.csv --salida ../pdfs
+python3 scrapers/cables_cfpf.py --salida ../cables        # necesita 7z o uv (usa `uvx py7zr`)
+```
+
+`cfpf_raw.csv` trae 34.788 cables: 10.341 enviados desde la embajada en Bogotá y el resto dirigidos a ella o con "Colombia" en el texto. `cfpf_extra.csv` dice por cuál de los tres criterios entró cada uno; muchos de los que solo tienen a Bogotá como destinataria son circulares a todas las embajadas, así que conviene filtrar por esas columnas según el uso.
 
 ### Agregar una fuente nueva
 
