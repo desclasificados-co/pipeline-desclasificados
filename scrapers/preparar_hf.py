@@ -20,8 +20,8 @@ MAX_POR_CARPETA = 10_000  # recomendación de Hugging Face
 
 def ruta_hf(doc_id: str) -> str:
     fuente = doc_id.split("-", 1)[0]
-    # La Comisión de la Verdad tiene ~15 mil documentos: se reparten por los 2 últimos caracteres del id.
-    sub = f"{doc_id[-2:]}/" if fuente == "cev" else ""
+    # La Comisión de la Verdad tiene ~15 mil documentos: se reparten por las 2 últimas cifras del id.
+    sub = f"{doc_id.rsplit('-', 1)[-1][-2:].zfill(2)}/" if fuente == "cev" else ""
     return f"{fuente}/{sub}{doc_id}.pdf"
 
 
@@ -32,11 +32,11 @@ def main() -> None:
     a = ap.parse_args()
 
     filas = {}  # doc_id -> fila; el manifest es append-only y manda el último "ok"
-    for m in sorted(INVENTARIO.glob("*_manifest.csv")):
+    for m in sorted(INVENTARIO.glob("*_manifest*.csv")):
         if m.name.startswith("piloto"):
             continue
-        for f in csv.DictReader(m.open(newline="")):
-            if f["estado"] == "ok":
+        for f in csv.DictReader(l for l in m.open(newline="", errors="replace") if "\0" not in l):   # un corte de luz puede dejar una línea con nulos
+            if f.get("estado") == "ok" and f.get("sha256"):
                 filas[f["doc_id"]] = f
 
     salida, faltan = [], 0

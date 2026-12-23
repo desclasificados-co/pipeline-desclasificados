@@ -98,7 +98,7 @@ async function bajar(page, url) {
           if (!r.bytes) { estado = 'vacio_en_origen'; break; }   // 200 application/pdf con 0 bytes: el archivo está vacío en el sitio
           if (!r.cuerpo) { estado = 'no_es_pdf'; await entrar(page); continue; }   // volvió el intersticial o la portada
           fs.mkdirSync(path.dirname(ruta), { recursive: true });
-          fs.writeFileSync(ruta + '.part', r.cuerpo); fs.renameSync(ruta + '.part', ruta);
+          fs.writeFileSync(ruta + '.part', r.cuerpo, { flush: true });   // flush: sin esto un apagón deja el PDF en 0 bytes fs.renameSync(ruta + '.part', ruta);
           anotar({ doc_id: d.doc_id, ruta: path.relative(salida, ruta), sha256: crypto.createHash('sha256').update(r.cuerpo).digest('hex'), bytes: r.bytes, estado: 'ok', url_pdf_oficial: d.url_pdf_oficial });
           bytes += r.bytes; estado = 'ok'; break;
         } catch (e) {

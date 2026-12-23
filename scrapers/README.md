@@ -141,7 +141,7 @@ python3 scrapers/cables_cfpf.py --salida ../cables        # necesita 7z o uv (us
 
 Los inventarios grandes se reparten con `--parte i/n`: cada documento cae siempre en la misma parte según su `doc_id`, así que nadie baja lo mismo y no hay que repartir listas a mano. Es reanudable: si se corta, se vuelve a correr el mismo comando.
 
-Requisitos: Node 18 o más nuevo y, una sola vez:
+Requisitos: Node 21 o más nuevo y, una sola vez:
 
 ```bash
 cd scrapers/pw && npm install && npx playwright-core install chromium && cd ../..
@@ -158,3 +158,15 @@ node scrapers/pw/descargar.js --inventario data/inventory/cev_raw.csv --salida .
 - Va una petición a la vez con un segundo de pausa. No bajen `--pausa` ni corran dos partes desde la misma máquina: el límite es la cortesía con el sitio, no el computador.
 - Si el sitio empieza a responder 403, 429 o captcha, se detienen y avisan. No se evade.
 - La sala de lectura de la CIA no se reparte (está detrás de un sistema antibots): la baja una sola persona con `descargar_cia.js`.
+
+## Después de descargar: ordenar, preparar la subida y agrupar copias
+
+```bash
+python3 scrapers/clasificar.py                                            # catálogo; mueve cada PDF a la carpeta de su año
+python3 scrapers/clasificar.py --check
+python3 scrapers/preparar_hf.py --pdfs ../pdfs --salida ../hf-subida      # rutas estables, solo local
+python3 scrapers/duplicados.py --manifest ../hf-subida/manifest.csv --salida data/inventory/duplicados.csv
+```
+
+- `duplicados.csv` agrupa los PDF idénticos byte a byte y señala uno canónico por grupo. No borra nada: el OCR corre solo sobre los canónicos (`doc_id` igual a `canonico`).
+- Dos escaneos del mismo documento, o dos liberaciones con censuras distintas, **no** salen ahí. Se dejan separados a propósito.

@@ -46,7 +46,7 @@ const destino = d => path.join(salida, /^\d{4}/.test(d.fecha_doc) ? d.fecha_doc.
         else if (b.subarray(0, 5).toString() !== '%PDF-') { estado = 'no_es_pdf'; break; }
         else {
           fs.mkdirSync(path.dirname(ruta), { recursive: true });
-          fs.writeFileSync(ruta + '.part', b); fs.renameSync(ruta + '.part', ruta);
+          fs.writeFileSync(ruta + '.part', b, { flush: true }); fs.renameSync(ruta + '.part', ruta);
           anotar({ doc_id: d.doc_id, ruta: path.relative(salida, ruta), sha256: crypto.createHash('sha256').update(b).digest('hex'), bytes: b.length, estado: 'ok', url_pdf_oficial: d.url_pdf_oficial });
           estado = 'ok'; break;
         }

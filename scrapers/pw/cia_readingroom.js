@@ -62,7 +62,7 @@ const ordenados = () => Object.entries(estado.docs)
 
 function guardar() {
   fs.mkdirSync(path.dirname(ESTADO), { recursive: true });
-  fs.writeFileSync(ESTADO + '.part', JSON.stringify(estado)); fs.renameSync(ESTADO + '.part', ESTADO);
+  fs.writeFileSync(ESTADO + '.part', JSON.stringify(estado), { flush: true }); fs.renameSync(ESTADO + '.part', ESTADO);
   escribirCsv(SALIDA, ordenados().map(([s, d]) => aFila(s, d)), [...COLUMNAS, 'relevancia']);
 }
 
