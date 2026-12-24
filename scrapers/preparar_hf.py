@@ -39,10 +39,12 @@ def main() -> None:
             if f.get("estado") == "ok" and f.get("sha256"):
                 filas[f["doc_id"]] = f
 
+    # clasificar.py puede haberlo movido a la carpeta de otro año: se busca por nombre, no por la ruta del recibo
+    en_disco = {p.name: p for p in a.pdfs.glob("*/*/*.pdf")}
     salida, faltan = [], 0
     for doc_id, f in sorted(filas.items()):
-        origen = a.pdfs / f["ruta"]
-        if not origen.exists():  # movido o borrado después de bajarlo
+        origen = en_disco.get(Path(f["ruta"]).name)
+        if not origen or origen.stat().st_size != int(f["bytes"]):  # borrado, o dañado después de bajarlo
             faltan += 1
             continue
         destino = a.salida / ruta_hf(doc_id)
